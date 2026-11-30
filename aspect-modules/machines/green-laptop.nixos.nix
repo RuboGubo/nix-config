@@ -7,5 +7,6 @@
     aspects.ssh.nixos
     aspects.rubogubo.desktop.nixos
     aspects.hanseo.desktop.nixos
+    aspects.auto-update.nixos
   ];
 }
