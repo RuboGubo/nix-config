@@ -25,7 +25,8 @@ let
       fi
       percentage=$(battery_property Percentage)
       if ! jq -e '.data > 60' <<< "$percentage" > /dev/null; then
-        echo "Skipping update: battery charge must be above 60%."
+        printf 'Skipping update: battery is at %s%% (must be above 60%%).\n' \
+          "$(jq -r '.data' <<< "$percentage")"
         exit 0
       fi
 
@@ -44,7 +45,11 @@ let
         clan machines update green-laptop --build-host localhost --host-key-check strict \
           --target-host root@localhost
 
+        commit=$(git rev-parse --short HEAD)
         git push origin HEAD:refs/heads/main
+        printf 'Updated node1 and green-laptop and pushed commit %s to main.\n' "$commit"
+      else
+        echo "No flake input changes. No deployment or push needed."
       fi
     '';
   };
