@@ -33,7 +33,7 @@
     "org/gnome/shell/extensions/system-monitor".show-swap = true;
 
     "org/gnome/desktop/background" = {
-      picture-uri = "${../../background/light/us.jpg}";
+      picture-uri = "${../../background/light/mountains.jpg}";
       picture-uri-dark = "${../../background/dark/Starchitect.jpg}";
     };
 
