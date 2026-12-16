@@ -25,7 +25,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "clan-core/nixpkgs";
     };
 
@@ -50,7 +50,8 @@
 
     sticks-and-stones = {
       url = "git+ssh://git@gitlab.com/RuboGubo/sticks-and-stones.git";
-      inputs.nixpkgs.follows = "clan-core/nixpkgs";
+      # Match the app's lockfile for dioxus-cli cargoHash support and LLVM 18.
+      inputs.nixpkgs.url = "github:NixOS/nixpkgs/f13cc2263db2091fb4650f8029eb334455cbde33";
       inputs.flake-parts.follows = "flake-parts";
     };
 

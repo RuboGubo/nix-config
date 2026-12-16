@@ -6,6 +6,14 @@
   enableCertbot ? true,
   ...
 }:
+let
+  # Dioxus cannot bundle Crane's dummy workspace. Compile against the real sources.
+  sticksAndStones =
+    inputs.sticks-and-stones.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
+      {
+        cargoArtifacts = null;
+      };
+in
 {
   project.name = "gss";
 
@@ -48,7 +56,7 @@
         ports = [ "8080:8080" ];
         env_file = [ vars.secret-env.path ];
 
-        working_dir = "${inputs.sticks-and-stones.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin";
+        working_dir = "${sticksAndStones}/bin";
 
         volumes = [
           "sticks_stones_data:/data"
@@ -64,7 +72,7 @@
 
         # Point directly to the binary from the fullstack derivation
         command = [
-          "${inputs.sticks-and-stones.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/web"
+          "${sticksAndStones}/bin/web"
         ];
       };
     };
