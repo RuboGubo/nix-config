@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "ai-todo": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797547666,
+        "narHash": "sha256-H/cuiaLnfHNd6c5lPWOfL7hKaCUDk4wYvGCrze7Ei3g=",
+        "ref": "main",
+        "rev": "c234f68063c4e8e9798cd319a1817c8daf55c552",
+        "revCount": 17,
+        "type": "git",
+        "url": "ssh://git@gitlab.com/RuboGubo/ai-todo.git"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "ssh://git@gitlab.com/RuboGubo/ai-todo.git"
+      }
+    },
     "arion": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -75,21 +92,6 @@
     },
     "crane": {
       "locked": {
-        "lastModified": 1781825982,
-        "narHash": "sha256-SlXKwIRIhrOSAcTjCB3ftPLzJWZStQIPS7J1FlZPnKk=",
-        "owner": "ipetkov",
-        "repo": "crane",
-        "rev": "469fd08d0bcf6926321fa973c6777fbc87785dd7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ipetkov",
-        "repo": "crane",
-        "type": "github"
-      }
-    },
-    "crane_2": {
-      "locked": {
         "lastModified": 1783203018,
         "narHash": "sha256-G6R9IT/xwFuu+CYBWDUAok6AdC4ERC4ZfPPFtEpxnZE=",
         "owner": "ipetkov",
@@ -103,7 +105,7 @@
         "type": "github"
       }
     },
-    "crane_3": {
+    "crane_2": {
       "locked": {
         "lastModified": 1796168165,
         "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
@@ -434,22 +436,6 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1782467914,
-        "narHash": "sha256-pGvFkM8N0xEkIIXDe5YYfbEAvHrk4IxBrjB/x8OomhE=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "e73de5be04e0eff4190a1432b946d469c794e7b4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_3": {
-      "locked": {
         "lastModified": 1770107345,
         "narHash": "sha256-tbS0Ebx2PiA1FRW8mt8oejR0qMXmziJmPaU1d4kYY9g=",
         "owner": "nixos",
@@ -464,7 +450,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_3": {
       "locked": {
         "lastModified": 1782959384,
         "narHash": "sha256-xnJJk+ct+D2+wdRxj1wk36w5zV9RVESwRqcklPdt3fM=",
@@ -480,7 +466,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_5": {
+    "nixpkgs_4": {
       "locked": {
         "lastModified": 1796541329,
         "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
@@ -498,6 +484,7 @@
     },
     "personal-website": {
       "inputs": {
+        "ai-todo": "ai-todo",
         "flake-parts": [
           "flake-parts"
         ],
@@ -505,16 +492,17 @@
           "clan-core",
           "nixpkgs"
         ],
-        "rust-flake": "rust-flake",
+        "rust-overlay": "rust-overlay",
+        "rust-pkgs": "rust-pkgs",
         "systems": "systems_2",
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1795177543,
-        "narHash": "sha256-cpKUa6Aifm0k7qPild9n2F0R+lLv1Vo0J/JRjZqsRVs=",
+        "lastModified": 1797554251,
+        "narHash": "sha256-oB9BTA+bmk9PQA9oc+E7I5VCnWCfr1Xq1J+wvQc2V7k=",
         "ref": "refs/heads/main",
-        "rev": "bbad1ecccad6b547a3c93ae0329d58db19b3afbe",
-        "revCount": 176,
+        "rev": "552f39afbbaf02196c2011b7adb11533bef9d33d",
+        "revCount": 316,
         "type": "git",
         "url": "ssh://git@gitlab.com/RuboGubo/personal-website.git"
       },
@@ -530,7 +518,7 @@
           "clan-core",
           "nixpkgs"
         ],
-        "rust-flake": "rust-flake_2"
+        "rust-flake": "rust-flake"
       },
       "locked": {
         "lastModified": 1786289116,
@@ -570,27 +558,7 @@
     "rust-flake": {
       "inputs": {
         "crane": "crane",
-        "nixpkgs": "nixpkgs_2",
-        "rust-overlay": "rust-overlay"
-      },
-      "locked": {
-        "lastModified": 1782608645,
-        "narHash": "sha256-5pvyrgO8mU9HYdS98zJzKUTbGcS4tvELBIkpz4amSkI=",
-        "owner": "juspay",
-        "repo": "rust-flake",
-        "rev": "8834ec6e1374d6fc3846925f47ac3546253da53c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "juspay",
-        "repo": "rust-flake",
-        "type": "github"
-      }
-    },
-    "rust-flake_2": {
-      "inputs": {
-        "crane": "crane_2",
-        "nixpkgs": "nixpkgs_4",
+        "nixpkgs": "nixpkgs_3",
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
@@ -611,16 +579,15 @@
       "inputs": {
         "nixpkgs": [
           "personal-website",
-          "rust-flake",
-          "nixpkgs"
+          "rust-pkgs"
         ]
       },
       "locked": {
-        "lastModified": 1782530211,
-        "narHash": "sha256-Zn5H2VVMaP79C+bvaUQD+SBXSKoTnURMZGiUrG00zII=",
+        "lastModified": 1796920792,
+        "narHash": "sha256-wDDXfhfm9ncWX2BpKq/OIiEDOtO59VcBGVnmJNZJJMQ=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "06ba695dfefc4afc513b49dfc41c4bf0dd2eaeb1",
+        "rev": "33323a2a71411c41414a6cd8e761ec76e436a2cc",
         "type": "github"
       },
       "original": {
@@ -672,6 +639,22 @@
         "type": "github"
       }
     },
+    "rust-pkgs": {
+      "locked": {
+        "lastModified": 1796541329,
+        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "sops-nix": {
       "inputs": {
         "nixpkgs": [
@@ -695,11 +678,11 @@
     },
     "sticks-and-stones": {
       "inputs": {
-        "crane": "crane_3",
+        "crane": "crane_2",
         "flake-parts": [
           "flake-parts"
         ],
-        "nixpkgs": "nixpkgs_5",
+        "nixpkgs": "nixpkgs_4",
         "rust-overlay": "rust-overlay_3",
         "treefmt-nix": "treefmt-nix_3"
       },
@@ -771,7 +754,7 @@
     },
     "treefmt-nix_2": {
       "inputs": {
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_2"
       },
       "locked": {
         "lastModified": 1786901030,
