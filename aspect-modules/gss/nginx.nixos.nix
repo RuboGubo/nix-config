@@ -1,4 +1,10 @@
-{ ... }:
+{ config, lib, ... }:
+let
+  # Route every virtual host on the shared TLS listener through the same SNI map.
+  nativeHosts = lib.filterAttrs (
+    _: host: lib.any (listener: listener.ssl && listener.port == 8443) host.listen
+  ) config.services.nginx.virtualHosts;
+in
 {
   security.acme = {
     acceptTerms = true;
@@ -17,12 +23,10 @@
     recommendedOptimisation = true;
     recommendedGzipSettings = true;
 
-    # Keep legacy TLS termination and certificates in Compose. Firefly and its
-    # importer use the NixOS HTTPS virtual hosts on the shared local listener.
+    # Keep legacy TLS termination and certificates in Compose.
     streamConfig = ''
       map $ssl_preread_server_name $tls_backend {
-        firefly.greensiren.co.uk 127.0.0.1:8443;
-        firefly-importer.greensiren.co.uk 127.0.0.1:8443;
+        ${lib.concatMapStringsSep "\n" (name: "${name} 127.0.0.1:8443;") (builtins.attrNames nativeHosts)}
         default                 127.0.0.1:8444;
       }
 

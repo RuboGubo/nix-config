@@ -8,6 +8,7 @@
 {
   imports = [
     inputs.arion.nixosModules.arion
+    aspects.gss.cv.nixos
     aspects.gss.firefly.nixos
     aspects.gss.nginx.nixos
   ];

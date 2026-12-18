@@ -90,15 +90,11 @@ in
         # hides important files
         "${./nginx/config/nginx.conf}:/etc/nginx/nginx.conf:ro"
         "${./nginx/config/error.conf}:/etc/nginx/error.conf:ro"
-        "${./nginx/config/personal-website-common.conf}:/etc/nginx/personal-website-common.conf:ro"
         "${./nginx/config/ssl.conf}:/etc/nginx/ssl.conf:ro"
         "${./nginx/config/mime.types}:/etc/nginx/mime.types:ro"
         "${./nginx/config/discontinued.conf}:/etc/nginx/discontinued.conf:ro"
         "${./nginx/static_websites}:/static_websites:ro"
         # "${inputs.valentines.packages.${pkgs.stdenv.hostPlatform.system}.default}:/valentines:ro"
-        "${
-          inputs.personal-website.packages.${pkgs.stdenv.hostPlatform.system}.rendered
-        }:/personal-website:ro"
         "certbot-webroot:/var/www/certbot:ro"
         "certbot-cert:/etc/letsencrypt:ro"
         "nextcloud_html:/var/www/html:ro"
@@ -116,7 +112,6 @@ in
       command = [
         "certonly"
         "--webroot"
-        "--expand"
         "--cert-name"
         "greensiren.co.uk"
         "--agree-tos"
@@ -126,7 +121,7 @@ in
         "-m"
         "admin@greensiren.co.uk"
         "--domains"
-        "greensiren.co.uk,cv.greensiren.co.uk,sticks-and-stones.greensiren.co.uk,recipes.greensiren.co.uk,portainer.greensiren.co.uk,primes.greensiren.co.uk,nextcloud.greensiren.co.uk,documentation.greensiren.co.uk,mail.greensiren.co.uk,ticket-plus.greensiren.co.uk,backend-ticket-plus.greensiren.co.uk,api.primes.greensiren.co.uk,swimming.greensiren.co.uk,rubenward.com,hanseolee.com,rubogubo.com"
+        "greensiren.co.uk,sticks-and-stones.greensiren.co.uk,recipes.greensiren.co.uk,portainer.greensiren.co.uk,primes.greensiren.co.uk,nextcloud.greensiren.co.uk,documentation.greensiren.co.uk,mail.greensiren.co.uk,ticket-plus.greensiren.co.uk,backend-ticket-plus.greensiren.co.uk,api.primes.greensiren.co.uk,swimming.greensiren.co.uk,rubogubo.com"
       ];
       volumes = [
         "certbot-webroot:/var/www/certbot/:rw"
